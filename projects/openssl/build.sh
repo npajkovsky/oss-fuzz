@@ -45,6 +45,8 @@ function build_fuzzers() {
         ./config $CONFIGURE_FLAGS
     fi
 
+    df -h
+
     make -j$(nproc) LDCMD="$CXX $CXXFLAGS"
 
     fuzzers=$(find fuzz -executable -type f '!' -name \*.py '!' -name \*-test '!' -name \*.pl '!' -name \*.sh)
@@ -71,11 +73,14 @@ function build_fuzzers() {
       fi
       find $SOURCES -type f -a \( -name '*.[ch]' -o -name '*.inc' \) -exec cp --parents '{}' $DESTDIR/ \;
     fi
+
+    df -h
+    git clean -dfx
+    df -h
 }
 
 cd $SRC/openssl/
 build_fuzzers ""
-make clean
 
 # In introspector, indexer builds and when capturing replay builds, only build
 # the master branch
@@ -85,16 +90,9 @@ fi
 
 cd $SRC/openssl33/
 build_fuzzers "_33"
-make clean
-
 cd $SRC/openssl34/
 build_fuzzers "_34"
-make clean
-
 cd $SRC/openssl35/
 build_fuzzers "_35"
-make clean
-
 cd $SRC/openssl36/
 build_fuzzers "_36"
-make clean
